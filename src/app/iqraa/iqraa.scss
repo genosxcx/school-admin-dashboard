@@ -645,6 +645,16 @@ $accent-soft: #ffe6df;
     font-size: 14px;
     color: $muted;
   }
+
+  .footer-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: $ink;
+    }
+  }
 }
 
 .footer-inner {

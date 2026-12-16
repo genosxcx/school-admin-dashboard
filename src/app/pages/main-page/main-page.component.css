@@ -685,6 +685,16 @@
   color: var(--muted);
 }
 
+.footer-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-link:hover {
+  color: var(--ink);
+}
+
 .logo-small .logo-mark {
   width: 28px;
   height: 28px;

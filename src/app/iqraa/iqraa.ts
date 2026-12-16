@@ -32,6 +32,7 @@ interface Content {
   roleDesc: string;
   downloadBtn: string;
   downloadSubtext: string;
+  privacyPolicy: string;
   byLine: string;
   appsTitle: string;
   visitBtn: string;
@@ -183,6 +184,7 @@ export class PortfolioComponent {
         'Designed and developed the entire system from the ground up, including the student app, role-based dashboard, Firebase backend, and AI integration.',
       downloadBtn: 'Download APK',
       downloadSubtext: 'Android 8.0 or later',
+      privacyPolicy: 'Privacy policy',
       byLine: 'A NadaSoft project',
       appsTitle: 'Three apps, one system',
       visitBtn: 'Visit website',
@@ -241,6 +243,7 @@ export class PortfolioComponent {
         'تطوير النظام بالكامل من البداية، بما في ذلك التطبيق ولوحة التحكم والبنية الخلفية وتكامل الذكاء الاصطناعي.',
       downloadBtn: 'تحميل التطبيق',
       downloadSubtext: 'Android 8.0 أو أحدث',
+      privacyPolicy: 'سياسة الخصوصية',
       byLine: 'مشروع من NadaSoft',
       appsTitle: 'ثلاثة تطبيقات، نظام واحد',
       visitBtn: 'زيارة الموقع',
@@ -299,6 +302,7 @@ export class PortfolioComponent {
         'פיתוח כל המערכת מקצה לקצה, כולל האפליקציה, לוח הבקרה, הבקאנד והשילוב של AI.',
       downloadBtn: 'הורד אפליקציה',
       downloadSubtext: 'Android 8.0 ואילך',
+      privacyPolicy: 'מדיניות פרטיות',
       byLine: 'פרויקט של NadaSoft',
       appsTitle: 'שלוש אפליקציות, מערכת אחת',
       visitBtn: 'כניסה לאתר',
