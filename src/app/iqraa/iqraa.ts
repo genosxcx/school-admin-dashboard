@@ -75,11 +75,11 @@ export class PortfolioComponent {
   activeShotsTab: 'student' | 'teacher' = 'student';
 
   studentScreenshots: string[] = [
-    'assets/screenshots/student/student1.jpg',
-    'assets/screenshots/student/student2.jpg',
-    'assets/screenshots/student/student3.jpg',
-    'assets/screenshots/student/student4.jpg',
-    'assets/screenshots/student/student5.jpg',
+    'assets/screenshots/student/v2/student1.jpg',
+    'assets/screenshots/student/v2/student2.jpg',
+    'assets/screenshots/student/v2/student3.jpg',
+    'assets/screenshots/student/v2/student4.jpg',
+    'assets/screenshots/student/v2/student5.jpg',
   ];
 
   teacherScreenshots: string[] = [

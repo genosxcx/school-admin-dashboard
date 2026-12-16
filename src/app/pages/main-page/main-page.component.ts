@@ -36,7 +36,7 @@ export class MainPageComponent {
     {
       id: 'hya-naqraa',
       arabicName: 'هيّا نقرأ',
-      image: '/assets/hya-naqraa.jpeg',
+      image: '/assets/hya-naqraa-logo-2026.jpeg',
       route: '/hya-naqraa',
       parts: ['HOME.PART_STUDENT', 'HOME.PART_TEACHER', 'HOME.PART_ADMIN'],
     },
