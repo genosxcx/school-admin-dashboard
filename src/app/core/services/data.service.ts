@@ -52,6 +52,7 @@ export type Student = {
   grade?: number;           // 0..100
   completion?: number;      // 0..1 or 0..100
   minutesRecorded?: number; // total minutes
+  deletionRequested?: boolean; // the student asked in the app to delete the account
 };
 export type SchoolClass = {
   id?: string;
@@ -345,6 +346,7 @@ export class DataService {
         grade: this.toNumber(data.grade, 0),
         completion: this.toNumber(data.completion, 0),
         minutesRecorded: this.toNumber(data.minutesRecorded, 0),
+        deletionRequested: data.deletionRequested === true,
       } as Student;
     });
   }
@@ -373,6 +375,7 @@ async getStudentsByClass(schoolId: string, classId: string): Promise<Student[]> 
         grade: this.toNumber(data.grade, 0),
         completion: this.toNumber(data.completion, 0),
         minutesRecorded: this.toNumber(data.minutesRecorded, 0),
+        deletionRequested: data.deletionRequested === true,
       } as Student;
     });
   }
@@ -500,6 +503,7 @@ async getStudentsForSubjectTeacher(schoolId: string, classIds: string[]): Promis
           grade: this.toNumber(data.grade, 0),
           completion: this.toNumber(data.completion, 0),
           minutesRecorded: this.toNumber(data.minutesRecorded, 0),
+        deletionRequested: data.deletionRequested === true,
         } as Student;
       });
 
