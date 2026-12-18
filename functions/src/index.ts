@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
+import { getStorage } from 'firebase-admin/storage';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 
 initializeApp();
@@ -80,8 +81,10 @@ export const setUserPassword = onCall<SetUserPasswordRequest>(async (request) =>
 });
 
 /**
- * Deletes a teacher/student's Firestore profile and their Firebase Auth login, so the
- * email can be used again. The client SDK can't delete other users' Auth accounts.
+ * Deletes a teacher/student's Firebase Auth login and Firestore profile (with its
+ * progress subcollection), so the email can be used again. For students it also
+ * deletes their recordings (documents and audio files), which completes an in-app
+ * "Request account deletion". The client SDK can't delete other users' Auth accounts.
  */
 export const deleteUserAccount = onCall<{ uid?: string }>(async (request) => {
   const callerUid = request.auth?.uid;
@@ -101,7 +104,21 @@ export const deleteUserAccount = onCall<{ uid?: string }>(async (request) => {
       throw new HttpsError('internal', 'Could not delete the login account.');
     }
   }
-  await db.doc(`users/${uid}`).delete();
+  // Recordings: Firestore documents and the audio files in Storage.
+  const recordings = await db.collection('recordings').where('studentId', '==', uid).get();
+  for (let i = 0; i < recordings.docs.length; i += 400) {
+    const batch = db.batch();
+    recordings.docs.slice(i, i + 400).forEach((d) => batch.delete(d.ref));
+    await batch.commit();
+  }
+  try {
+    await getStorage().bucket().deleteFiles({ prefix: `recordings/${uid}/` });
+  } catch (e) {
+    console.warn('Could not delete recording files', uid, e);
+  }
+
+  // The profile and its subcollections (reading progress).
+  await db.recursiveDelete(db.doc(`users/${uid}`));
 
   return { ok: true };
 });
