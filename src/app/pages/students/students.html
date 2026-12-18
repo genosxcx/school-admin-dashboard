@@ -61,6 +61,11 @@
               <div class="name-cell">
                 <div class="avatar">{{ ((s.fullName || '?').charAt(0)).toUpperCase() }}</div>
                 <span class="name-text">{{ s.fullName || ('STUDENTS.MESSAGES.UNNAMED' | translate) }}</span>
+                @if (s.deletionRequested) {
+                  <span class="deletion-badge" [title]="'STUDENTS.MESSAGES.DELETION_REQUESTED_HINT' | translate">
+                    {{ 'STUDENTS.MESSAGES.DELETION_REQUESTED' | translate }}
+                  </span>
+                }
               </div>
             </td>
           </ng-container>

@@ -197,7 +197,9 @@
     "RESTRICT_DELETE": "You can only delete students in your class.",
     "NO_DATA_TITLE": "No students found",
     "NO_DATA_SUB": "Try searching for a different student or add a new record.",
-    "UNNAMED": "Unnamed Student"
+    "UNNAMED": "Unnamed Student",
+    "DELETION_REQUESTED": "Deletion requested",
+    "DELETION_REQUESTED_HINT": "The student asked in the app to delete their account. Delete it with the delete button within 30 days."
   }
 },
 "STUDENT_DIALOG": {
